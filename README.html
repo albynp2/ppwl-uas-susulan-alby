@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beauty Wedding Book - README</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --brand: #7c8db5;
+      --line: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 16px 64px;
+    }
+    .hero {
+      background: linear-gradient(140deg, #eef2ff 0%, #f8fbff 100%);
+      border: 1px solid #dbeafe;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0 0 8px; font-size: 30px; }
+    h2 {
+      margin-top: 30px;
+      margin-bottom: 8px;
+      font-size: 22px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    p, li { color: var(--ink); }
+    .muted { color: var(--muted); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip {
+      background: #eef2ff;
+      color: #334155;
+      border: 1px solid #dbeafe;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    code {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-size: 13px;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      border: 1px solid #1e293b;
+    }
+    pre code { background: transparent; border: 0; color: inherit; padding: 0; }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .footer {
+      margin-top: 34px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>💄 Beauty Wedding Book - Admin Booking System</h1>
+      <p class="muted">Dokumentasi setup dari nol sampai aplikasi bisa dijalankan penuh di browser.</p>
+      <div class="chips">
+        <span class="chip">Laravel 12</span>
+        <span class="chip">PHP 8.2+</span>
+        <span class="chip">MySQL/MariaDB</span>
+        <span class="chip">AdminLTE + Bootstrap</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>✨ Fitur Utama</h2>
+      <ul>
+        <li>Landing page booking client + cek status booking</li>
+        <li>Admin login dan CMS modul Paket MUA, Jadwal MUA, Booking</li>
+        <li>Upload &amp; preview bukti transfer</li>
+        <li>Rule: status <code>confirmed</code> wajib ada bukti transfer</li>
+        <li>DataTables, Select2, Flatpickr, SweetAlert2</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>🧱 Tech Stack</h2>
+      <ul>
+        <li>PHP <code>^8.2</code></li>
+        <li>Laravel <code>^12</code></li>
+        <li>Database: MySQL / MariaDB</li>
+        <li>Blade + Bootstrap 4 + AdminLTE 3</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>✅ Prasyarat</h2>
+      <pre><code>php -v
+composer -V
+mysql --version
+node -v
+npm -v</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>📦 Cara Install</h2>
+      <ol>
+        <li>Masuk folder project</li>
+      </ol>
+      <pre><code>cd /Users/macbook/Documents/Pribadi/Project/Laravel/admin-wedding-book</code></pre>
+
+      <ol start="2">
+        <li>Install dependency</li>
+      </ol>
+      <pre><code>composer install</code></pre>
+
+      <ol start="3">
+        <li>Copy env &amp; generate key</li>
+      </ol>
+      <pre><code>cp .env.example .env
+php artisan key:generate</code></pre>
+
+      <ol start="4">
+        <li>Set konfigurasi database di <code>.env</code></li>
+      </ol>
+      <pre><code>APP_NAME="Beauty Wedding Book"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=admin_wedding_book
+DB_USERNAME=root
+DB_PASSWORD=</code></pre>
+
+      <ol start="5">
+        <li>Buat database kosong</li>
+      </ol>
+      <pre><code>CREATE DATABASE admin_wedding_book;</code></pre>
+
+      <ol start="6">
+        <li>Migrasi + Seeder + Storage Link</li>
+      </ol>
+      <pre><code>php artisan migrate
+php artisan db:seed --class=DatabaseSeeder
+php artisan db:seed --class=MonthlyBookingDummySeeder
+php artisan storage:link
+php artisan config:clear
+php artisan cache:clear</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>▶️ Menjalankan Project</h2>
+      <pre><code>php artisan serve</code></pre>
+      <p>Buka di browser: <a href="http://127.0.0.1:8000" target="_blank">http://127.0.0.1:8000</a></p>
+    </section>
+
+    <section class="card">
+      <h2>🔐 Login Admin Seeder</h2>
+      <ul>
+        <li>Email: <code>admin@wedding.com</code></li>
+        <li>Password: <code>admin123</code></li>
+      </ul>
+      <p>URL login: <a href="http://127.0.0.1:8000/login" target="_blank">http://127.0.0.1:8000/login</a></p>
+    </section>
+
+    <section class="card">
+      <h2>🧪 Command Penting</h2>
+      <pre><code>php artisan test
+php artisan route:list
+php artisan migrate:fresh --seed
+php artisan storage:link</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>🛠 Troubleshooting</h2>
+      <ul>
+        <li>Gambar bukti transfer tidak tampil → jalankan <code>php artisan storage:link</code></li>
+        <li>DB error → cek env DB lalu <code>php artisan config:clear</code></li>
+        <li>Port bentrok → <code>php artisan serve --port=8080</code></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>📂 Struktur Penting</h2>
+      <ul>
+        <li><code>app/Http/Controllers/Admin</code> - controller CMS</li>
+        <li><code>resources/views</code> - Blade pages</li>
+        <li><code>database/migrations</code> - skema DB</li>
+        <li><code>database/seeders</code> - data dummy</li>
+        <li><code>routes/web.php</code> - routing</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>📝 Deploy Singkat</h2>
+      <pre><code>composer install --no-dev --optimize-autoloader
+php artisan migrate --force
+php artisan storage:link
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache</code></pre>
+      <p>Pastikan <code>APP_DEBUG=false</code> di production.</p>
+    </section>
+
+    <p class="footer">© 2026 Beauty Wedding Book. All rights reserved.</p>
+  </main>
+</body>
+</html>
